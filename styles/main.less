@@ -1,0 +1,59 @@
+@import "variables.less";
+@import "maps.less";
+@import "mixins.less";
+
+body {
+    background-color: #cores()[background];
+    font-family: @fontePrincipal;
+}
+
+.container {
+    max-width: @larguraContainer;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: #cores()[header];
+    padding: 16px 0;
+
+    .container {
+        .flexCenter();
+    }
+
+    .menu {
+        list-style: none;
+        display: flex;
+
+        li {
+            margin-left: 16px;
+
+            a {
+                color: white;
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    .product-item {
+        width: calc(25% - 16px); // exemplo de divisão
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+
+        h4 {
+            margin: 8px 0;
+        }
+
+        .product-button {
+            background-color: #cores()[button];
+            .buttonStyle();
+        }
+    }
+}
